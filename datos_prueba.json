@@ -1,0 +1,31 @@
+{
+  "clientes": [
+    { "id": "11111111A", "nombre": "Carlos Garcia", "email": "carlos@email.com", "telefono": "611111111" },
+    { "id": "22222222B", "nombre": "Ana Martinez", "email": "ana@email.com", "telefono": "622222222" },
+    { "id": "33333333C", "nombre": "Luis Rodriguez", "email": "luis@email.com", "telefono": "633333333" },
+    { "id": "44444444D", "nombre": "Marta Sanchez", "email": "marta@email.com", "telefono": "644444444" },
+    { "id": "55555555E", "nombre": "Pedro Lopez", "email": "pedro@email.com", "telefono": "655555555" },
+    { "id": "66666666F", "nombre": "Laura Diaz", "email": "laura@email.com", "telefono": "666666666" },
+    { "id": "77777777G", "nombre": "Javier Fernandez", "email": "javier@email.com", "telefono": "677777777" },
+    { "id": "88888888H", "nombre": "Sofia Gomez", "email": "sofia@email.com", "telefono": "688888888" },
+    { "id": "99999999I", "nombre": "David Ruiz", "email": "david@email.com", "telefono": "699999999" },
+    { "id": "10101010J", "nombre": "Elena Torres", "email": "elena@email.com", "telefono": "610101010" }
+  ],
+  "reservas": [
+    { "idCliente": "11111111A", "numeroHabitacion": 101, "fechaEntrada": "2026-06-01", "fechaSalida": "2026-06-03" },
+    { "idCliente": "11111111A", "numeroHabitacion": 201, "fechaEntrada": "2026-07-15", "fechaSalida": "2026-07-18" },
+    { "idCliente": "22222222B", "numeroHabitacion": 102, "fechaEntrada": "2026-06-05", "fechaSalida": "2026-06-07" },
+    { "idCliente": "33333333C", "numeroHabitacion": 301, "fechaEntrada": "2026-06-10", "fechaSalida": "2026-06-14" },
+    { "idCliente": "44444444D", "numeroHabitacion": 201, "fechaEntrada": "2026-06-20", "fechaSalida": "2026-06-22" },
+    { "idCliente": "55555555E", "numeroHabitacion": 101, "fechaEntrada": "2026-06-25", "fechaSalida": "2026-06-27" },
+    { "idCliente": "55555555E", "numeroHabitacion": 202, "fechaEntrada": "2026-08-10", "fechaSalida": "2026-08-15" },
+    { "idCliente": "66666666F", "numeroHabitacion": 301, "fechaEntrada": "2026-07-01", "fechaSalida": "2026-07-05" },
+    { "idCliente": "66666666F", "numeroHabitacion": 102, "fechaEntrada": "2026-08-20", "fechaSalida": "2026-08-22" },
+    { "idCliente": "77777777G", "numeroHabitacion": 202, "fechaEntrada": "2026-07-08", "fechaSalida": "2026-07-10" },
+    { "idCliente": "88888888H", "numeroHabitacion": 101, "fechaEntrada": "2026-07-15", "fechaSalida": "2026-07-17" },
+    { "idCliente": "99999999I", "numeroHabitacion": 201, "fechaEntrada": "2026-08-01", "fechaSalida": "2026-08-04" },
+    { "idCliente": "99999999I", "numeroHabitacion": 301, "fechaEntrada": "2026-09-05", "fechaSalida": "2026-09-08" },
+    { "idCliente": "10101010J", "numeroHabitacion": 102, "fechaEntrada": "2026-08-12", "fechaSalida": "2026-08-14" },
+    { "idCliente": "10101010J", "numeroHabitacion": 202, "fechaEntrada": "2026-09-01", "fechaSalida": "2026-09-05" }
+  ]
+}

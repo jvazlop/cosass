@@ -1,0 +1,14 @@
+[
+    {
+        "id": "12345678A",
+        "nombre": "Juan Perez",
+        "email": "juan@email.com",
+        "telefono": "612345678"
+    },
+    {
+        "id": "87654321B",
+        "nombre": "Maria Lopez",
+        "email": "maria@email.com",
+        "telefono": "698765432"
+    }
+]

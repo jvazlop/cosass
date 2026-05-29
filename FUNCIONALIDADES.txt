@@ -1,0 +1,91 @@
+FUNCIONALIDADES DEL SISTEMA - HOTEL MALIGNO
+============================================
+
+1. NUEVA RESERVA (CHECK-IN)
+   - Pide NIF del cliente
+     * Si existe: muestra sus datos y pregunta si quiere modificarlos
+     * Si no existe: pide nombre, email y telefono para registrarlo
+   - Pide numero de habitacion
+   - Pide fecha de entrada y fecha de salida (dd/MM/yyyy)
+   - Pregunta si quiere pagar ahora
+   - Crea la reserva y muestra el resumen completo
+
+2. GESTIONAR RESERVAS
+   1. Ver reservas pendientes de hoy
+      - Muestra reservas con entrada = hoy y estado distinto de cancelada
+   2. Buscar reserva por cliente
+      - Pide NIF del cliente y muestra todas sus reservas
+   3. Buscar reservas por fecha
+      - Pide un dia y muestra reservas que entran o salen ese dia (no canceladas)
+   4. Listar todas las reservas
+      - Muestra todas las reservas registradas en el sistema
+   5. Modificar fechas de una reserva
+      - Pide NIF, lista sus reservas con IDs, pide ID a modificar
+      - Pide nueva fecha de entrada y salida, las actualiza
+   6. Marcar reserva como pagada
+      - Pide NIF, lista sus reservas, pide ID, la marca como pagada
+   7. Cancelar reserva
+      - Pide NIF, lista sus reservas, pide ID, cambia estado a "cancelada"
+   8. Eliminar reserva
+      - Pide NIF, lista sus reservas, pide ID, borra la reserva de la BD
+   9. Volver al menu principal
+
+3. GESTIONAR CLIENTES
+   1. Registrar nuevo cliente
+      - Pide NIF, nombre, email, telefono
+      - Valida los datos (NIF, email, telefono con expresiones regulares)
+      - Guarda el cliente en H2
+   2. Buscar cliente por NIF
+      - Pide NIF y muestra todos los datos del cliente
+   3. Listar todos los clientes
+      - Muestra lista completa de clientes registrados
+   4. Actualizar datos de cliente
+      - Pide NIF, nuevos datos, actualiza en H2
+    5. Eliminar cliente
+       - Pide NIF y lo borra de H2
+    6. Registrar comentario de cliente
+       - Pide nombre del cliente
+       - Guarda en MongoDB Atlas (coleccion comentarios_clientes)
+    7. Listar comentarios de clientes
+       - Muestra todos los comentarios registrados
+    8. Volver al menu principal
+
+4. GESTIONAR INCIDENCIAS
+   (Almacenadas en MongoDB Atlas)
+   1. Reportar nueva incidencia
+      - Pide numero de habitacion y descripcion
+      - Guarda en MongoDB Atlas
+   2. Buscar incidencia por ID
+      - Lista primero todas las incidencias actuales con sus IDs
+      - Pide ID y muestra los datos
+   3. Listar todas las incidencias
+      - Muestra todas las incidencias registradas
+   4. Listar incidencias de una habitacion
+      - Pide numero de habitacion y muestra sus incidencias
+   5. Listar incidencias no resueltas
+      - Muestra solo las que aun no se han resuelto
+   6. Marcar incidencia como resuelta
+      - Lista primero las incidencias pendientes con sus IDs
+      - Pide ID y la marca como resuelta
+   7. Eliminar incidencia
+      - Lista primero todas las incidencias con sus IDs
+      - Pide ID y la borra de MongoDB
+   8. Volver al menu principal
+
+5. IMPORTAR / EXPORTAR DATOS
+   1. Exportar clientes a JSON
+      - Guarda ./clientes.json con todos los clientes
+   2. Exportar reservas a JSON
+      - Guarda ./reservas.json
+   3. Exportar incidencias a JSON
+      - Guarda ./incidencias.json
+   4. Generar informe de reservas (TXT)
+      - Guarda ./informe_reservas.txt con formato legible
+   5. Importar datos de prueba desde JSON
+      - Lee ./datos_prueba.json
+      - Importa 10 clientes (salta los que ya existen)
+      - Crea 15 reservas en fechas variadas
+   6. Volver al menu principal
+
+6. SALIR
+   - Cierra conexiones y termina el programa

@@ -1,0 +1,8 @@
+{
+    "hotel": "HOTEL MALIGNO",
+    "version": "1.0.0",
+    "conexionH2": "jdbc:h2:./data/hotelmaligno;DB_CLOSE_DELAY=-1",
+    "conexionMongo": "mongodb+srv://<usuario>:<contrasena>@cluster0.xxxxx.mongodb.net/?retryWrites=true&w=majority",
+    "baseDatosMongo": "hotel_maligno",
+    "coleccionIncidencias": "incidencias"
+}
