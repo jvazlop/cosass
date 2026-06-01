@@ -6,6 +6,7 @@ import org.iesra.util.ConexionH2
 import java.sql.PreparedStatement
 import java.sql.ResultSet
 
+/** DAO para la entidad Cliente sobre H2 (tabla clientes). */
 class ClienteDao : Repositorio<Cliente, String> {
 
     override fun guardar(entidad: Cliente): Cliente {

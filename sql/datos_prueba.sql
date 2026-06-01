@@ -7,5 +7,5 @@ INSERT INTO habitaciones (numero, tipo, precio_noche, disponible) VALUES (202, '
 INSERT INTO habitaciones (numero, tipo, precio_noche, disponible) VALUES (301, 'suite', 150.0, true);
 
 -- Insertar clientes de ejemplo
-INSERT INTO clientes (id, nombre, email, telefono) VALUES ('12345678A', 'Juan Perez', 'juan@email.com', '612345678');
-INSERT INTO clientes (id, nombre, email, telefono) VALUES ('87654321B', 'Maria Lopez', 'maria@email.com', '698765432');
+INSERT INTO clientes (id, nombre, email, telefono) VALUES ('12345678Z', 'Juan Perez', 'juan@email.com', '612345678');
+INSERT INTO clientes (id, nombre, email, telefono) VALUES ('87654321X', 'Maria Lopez', 'maria@email.com', '698765432');

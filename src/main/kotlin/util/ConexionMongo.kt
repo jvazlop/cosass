@@ -7,6 +7,7 @@ import com.mongodb.client.MongoDatabase
 import org.bson.Document
 import org.iesra.exception.MongoDBException
 
+/** Gestiona la conexion con MongoDB Atlas. Patron Singleton. */
 object ConexionMongo {
 
     private const val CADENA_CONEXION = "mongodb+srv://<usuario>:<contrasena>@cluster0.xxxxx.mongodb.net/?retryWrites=true&w=majority"
@@ -16,6 +17,7 @@ object ConexionMongo {
     private var cliente: MongoClient? = null
     private var baseDatos: MongoDatabase? = null
 
+    /** Obtiene (o crea) la conexion y devuelve la coleccion indicada. Por defecto "incidencias". */
     fun obtenerColeccion(nombreColeccion: String = NOMBRE_COLECCION): MongoCollection<Document> {
         try {
             if (cliente == null) {
@@ -28,6 +30,7 @@ object ConexionMongo {
         }
     }
 
+    /** Cierra la conexion con MongoDB. */
     fun cerrarConexion() {
         try {
             cliente?.close()

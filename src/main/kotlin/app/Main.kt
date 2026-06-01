@@ -13,6 +13,7 @@ import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.time.format.DateTimeParseException
 
+// Punto de entrada: inicializa la BD, muestra el menu principal y enruta las opciones
 fun main() {
     val clienteService = ClienteService()
     val reservaService = ReservaService()
@@ -37,7 +38,8 @@ fun main() {
         println("3. Gestionar clientes")
         println("4. Gestionar incidencias")
         println("5. Importar / Exportar datos")
-        println("6. Salir")
+        println("6. Checkout")
+        println("7. Salir")
         print("Seleccione una opcion: ")
 
         when (readlnOrNull()?.trim()) {
@@ -46,7 +48,8 @@ fun main() {
             "3" -> menuClientes(clienteService, comentarioService)
             "4" -> menuIncidencias(incidenciaService)
             "5" -> menuImportarExportar(clienteService, reservaService, incidenciaService, ficheroRepo)
-            "6" -> running = false
+            "6" -> checkout(clienteService, reservaService, incidenciaService)
+            "7" -> running = false
             else -> println("Opcion no valida")
         }
     }
@@ -54,6 +57,7 @@ fun main() {
     ConexionH2.cerrarConexion()
 }
 
+// Crea una nueva reserva: busca o registra al cliente, pide datos de la reserva y la guarda
 fun nuevaReserva(clienteService: ClienteService, reservaService: ReservaService) {
     val formatoFecha = DateTimeFormatter.ofPattern("dd/MM/yyyy")
 
@@ -130,39 +134,25 @@ fun nuevaReserva(clienteService: ClienteService, reservaService: ReservaService)
     }
 }
 
+// Menu secundario de operaciones sobre reservas (buscar, modificar, pagar, cancelar, eliminar)
 fun menuReservas(reservaService: ReservaService, clienteService: ClienteService) {
     val formatoFecha = DateTimeFormatter.ofPattern("dd/MM/yyyy")
     var running = true
 
     while (running) {
         println("\n--- GESTION DE RESERVAS ---")
-        println("1. Ver reservas pendientes de hoy")
-        println("2. Buscar reserva por cliente")
-        println("3. Buscar reservas por fecha")
-        println("4. Listar todas las reservas")
-        println("5. Modificar fechas de una reserva")
-        println("6. Marcar reserva como pagada")
-        println("7. Cancelar reserva")
-        println("8. Eliminar reserva")
-        println("9. Volver al menu principal")
+        println("1. Buscar reserva por cliente")
+        println("2. Buscar reservas por fecha")
+        println("3. Listar todas las reservas")
+        println("4. Modificar fechas de una reserva")
+        println("5. Marcar reserva como pagada")
+        println("6. Cancelar reserva")
+        println("7. Eliminar reserva")
+        println("8. Volver al menu principal")
         print("Seleccione una opcion: ")
 
         when (readlnOrNull()?.trim()) {
             "1" -> {
-                val pendientes = reservaService.listarPendientesHoy()
-                if (pendientes.isEmpty()) {
-                    println("No hay reservas pendientes para hoy ${LocalDate.now()}")
-                } else {
-                    println("Reservas pendientes para hoy:")
-                    pendientes.forEach { r ->
-                        val cliente = try {
-                            clienteService.buscarCliente(r.idCliente).nombre
-                        } catch (e: Exception) { r.idCliente }
-                        println("  ID: ${r.id} | Cliente: $cliente | Hab: ${r.numeroHabitacion} | Pagada: ${if (r.pagada) "Si" else "No"}")
-                    }
-                }
-            }
-            "2" -> {
                 try {
                     print("NIF del cliente: ")
                     val nif = readlnOrNull()?.trim() ?: ""
@@ -176,7 +166,7 @@ fun menuReservas(reservaService: ReservaService, clienteService: ClienteService)
                     println("Error: ${e.message}")
                 }
             }
-            "3" -> {
+            "2" -> {
                 try {
                     print("Introduzca el dia (dd/MM/yyyy): ")
                     val dia = LocalDate.parse(readlnOrNull()?.trim(), formatoFecha)
@@ -195,7 +185,7 @@ fun menuReservas(reservaService: ReservaService, clienteService: ClienteService)
                     println("Error: ${e.message}")
                 }
             }
-            "4" -> {
+            "3" -> {
                 val reservas = reservaService.listarReservas()
                 if (reservas.isEmpty()) {
                     println("No hay reservas registradas")
@@ -204,16 +194,17 @@ fun menuReservas(reservaService: ReservaService, clienteService: ClienteService)
                     reservas.forEach { mostrarReserva(it, clienteService) }
                 }
             }
-            "5" -> modificarFechasReserva(reservaService, clienteService, formatoFecha)
-            "6" -> pagarReserva(reservaService, clienteService)
-            "7" -> cancelarReserva(reservaService, clienteService)
-            "8" -> eliminarReserva(reservaService, clienteService)
-            "9" -> running = false
+            "4" -> modificarFechasReserva(reservaService, clienteService, formatoFecha)
+            "5" -> pagarReserva(reservaService, clienteService)
+            "6" -> cancelarReserva(reservaService, clienteService)
+            "7" -> eliminarReserva(reservaService, clienteService)
+            "8" -> running = false
             else -> println("Opcion no valida")
         }
     }
 }
 
+// Menu secundario de clientes: registrar, buscar, listar, actualizar, eliminar y comentarios
 fun menuClientes(service: ClienteService, comentarioService: ComentarioClienteService) {
     var running = true
     while (running) {
@@ -325,6 +316,7 @@ fun menuClientes(service: ClienteService, comentarioService: ComentarioClienteSe
     }
 }
 
+// Menu secundario de incidencias: reportar, listar, buscar por habitacion, resolver, eliminar
 fun menuIncidencias(service: IncidenciaService) {
     var running = true
     while (running) {
@@ -458,6 +450,7 @@ fun menuIncidencias(service: IncidenciaService) {
     }
 }
 
+// Menu de importacion/exportacion: reservas a JSON, importacion desde JSON, informe TXT, exportar incidencias
 fun menuImportarExportar(
     clienteService: ClienteService,
     reservaService: ReservaService,
@@ -466,26 +459,16 @@ fun menuImportarExportar(
 ) {
     var running = true
     while (running) {
-        println("\n--- IMPORTAR / EXPORTAR DATOS ---")
-        println("1. Exportar clientes a JSON")
-        println("2. Exportar reservas a JSON")
-        println("3. Exportar incidencias a JSON")
-        println("4. Generar informe de reservas (TXT)")
-        println("5. Importar clientes desde JSON")
-        println("6. Volver al menu principal")
+        println("\n--- IMPORTAR / EXPORTAR RESERVAS ---")
+        println("1. Exportar reservas a JSON")
+        println("2. Importar reservas desde JSON")
+        println("3. Generar informe de reservas (TXT)")
+        println("4. Exportar incidencias a JSON")
+        println("5. Volver al menu principal")
         print("Seleccione una opcion: ")
 
         when (readlnOrNull()?.trim()) {
             "1" -> {
-                try {
-                    val clientes = clienteService.listarClientes()
-                    ficheroRepo.exportarClientesAJson(clientes, "./clientes.json")
-                    println("Clientes exportados a ./clientes.json")
-                } catch (e: Exception) {
-                    println("Error: ${e.message}")
-                }
-            }
-            "2" -> {
                 try {
                     val reservas = reservaService.listarReservas()
                     ficheroRepo.exportarReservasAJson(reservas, "./reservas.json")
@@ -494,25 +477,7 @@ fun menuImportarExportar(
                     println("Error: ${e.message}")
                 }
             }
-            "3" -> {
-                try {
-                    val incidencias = incidenciaService.listarIncidencias()
-                    ficheroRepo.exportarIncidenciasAJson(incidencias, "./incidencias.json")
-                    println("Incidencias exportadas a ./incidencias.json")
-                } catch (e: Exception) {
-                    println("Error: ${e.message}")
-                }
-            }
-            "4" -> {
-                try {
-                    val reservas = reservaService.listarReservas()
-                    ficheroRepo.generarInformeReservas(reservas, "./informe_reservas.txt")
-                    println("Informe generado en ./informe_reservas.txt")
-                } catch (e: Exception) {
-                    println("Error: ${e.message}")
-                }
-            }
-            "5" -> {
+            "2" -> {
                 try {
                     print("Nombre del fichero (ej: datos_prueba.json): ")
                     val nombreFic = readlnOrNull()?.trim() ?: ""
@@ -552,12 +517,31 @@ fun menuImportarExportar(
                     println("Error al importar: ${e.message}")
                 }
             }
-            "6" -> running = false
+            "3" -> {
+                try {
+                    val reservas = reservaService.listarReservas()
+                    ficheroRepo.generarInformeReservas(reservas, "./informe_reservas.txt")
+                    println("Informe generado en ./informe_reservas.txt")
+                } catch (e: Exception) {
+                    println("Error: ${e.message}")
+                }
+            }
+            "4" -> {
+                try {
+                    val incidencias = incidenciaService.listarIncidencias()
+                    ficheroRepo.exportarIncidenciasAJson(incidencias, "./incidencias.json")
+                    println("Incidencias exportadas a ./incidencias.json")
+                } catch (e: Exception) {
+                    println("Error: ${e.message}")
+                }
+            }
+            "5" -> running = false
             else -> println("Opcion no valida")
         }
     }
 }
 
+// Selecciona una reserva de un cliente por NIF para operar sobre ella
 fun seleccionarReserva(reservaService: ReservaService, clienteService: ClienteService): Reserva? {
     print("NIF del cliente: ")
     val nif = readlnOrNull()?.trim() ?: return null
@@ -574,6 +558,7 @@ fun seleccionarReserva(reservaService: ReservaService, clienteService: ClienteSe
     return reservaService.buscarReserva(id)
 }
 
+// Modifica las fechas de entrada y salida de una reserva existente
 fun modificarFechasReserva(reservaService: ReservaService, clienteService: ClienteService, formatoFecha: DateTimeFormatter) {
     try {
         val reserva = seleccionarReserva(reservaService, clienteService) ?: return
@@ -591,6 +576,7 @@ fun modificarFechasReserva(reservaService: ReservaService, clienteService: Clien
     }
 }
 
+// Marca una reserva como pagada
 fun pagarReserva(reservaService: ReservaService, clienteService: ClienteService) {
     try {
         val reserva = seleccionarReserva(reservaService, clienteService) ?: return
@@ -601,6 +587,7 @@ fun pagarReserva(reservaService: ReservaService, clienteService: ClienteService)
     }
 }
 
+// Cancela una reserva (cambia estado a cancelada)
 fun cancelarReserva(reservaService: ReservaService, clienteService: ClienteService) {
     try {
         val reserva = seleccionarReserva(reservaService, clienteService) ?: return
@@ -611,6 +598,7 @@ fun cancelarReserva(reservaService: ReservaService, clienteService: ClienteServi
     }
 }
 
+// Elimina una reserva de la base de datos
 fun eliminarReserva(reservaService: ReservaService, clienteService: ClienteService) {
     try {
         val reserva = seleccionarReserva(reservaService, clienteService) ?: return
@@ -622,6 +610,7 @@ fun eliminarReserva(reservaService: ReservaService, clienteService: ClienteServi
     }
 }
 
+// Muestra los datos de una reserva con el nombre del cliente
 fun mostrarReserva(reserva: Reserva, clienteService: ClienteService) {
     val nombreCliente = try {
         clienteService.buscarCliente(reserva.idCliente).nombre
@@ -633,4 +622,60 @@ fun mostrarReserva(reserva: Reserva, clienteService: ClienteService) {
     println("ID: ${reserva.id} | Cliente: $nombreCliente (${reserva.idCliente})")
     println("  Hab: ${reserva.numeroHabitacion} | $huespedes | Entrada: ${reserva.fechaEntrada} | Salida: ${reserva.fechaSalida}")
     println("  Estado: ${reserva.estado} | Pagada: ${if (reserva.pagada) "Si" else "No"}")
+}
+
+// Checkout: muestra reservas activas, permite reportar incidencia, pagar y finalizar la estancia
+fun checkout(clienteService: ClienteService, reservaService: ReservaService, incidenciaService: IncidenciaService) {
+    try {
+        println("\n--- CHECKOUT ---")
+        val hoy = LocalDate.now()
+        val activas = reservaService.listarReservas().filter {
+            it.estado != Reserva.ESTADO_CANCELADA && it.estado != Reserva.ESTADO_FINALIZADA
+            && !it.fechaEntrada.isAfter(hoy)
+        }
+        if (activas.isEmpty()) {
+            println("No hay reservas activas para hoy")
+            return
+        }
+        println("Reservas activas:")
+        activas.forEach { r ->
+            val nombre = try {
+                clienteService.buscarCliente(r.idCliente).nombre
+            } catch (e: Exception) { r.idCliente }
+            println("  ID: ${r.id} | Cliente: $nombre | Hab: ${r.numeroHabitacion} | Ent: ${r.fechaEntrada} | Sal: ${r.fechaSalida} | Pagada: ${if (r.pagada) "Si" else "No"}")
+        }
+        print("\nID de la reserva a finalizar: ")
+        val id = readlnOrNull()?.trim()?.toIntOrNull()
+            ?: throw IllegalArgumentException("ID no valido")
+        val reserva = reservaService.buscarReserva(id)
+
+        println("\nReserva seleccionada:")
+        mostrarReserva(reserva, clienteService)
+
+        print("\nReportar incidencia durante la estancia? (s/n): ")
+        if (readlnOrNull()?.trim()?.lowercase() == "s") {
+            print("Descripcion de la incidencia: ")
+            val descripcion = readlnOrNull()?.trim() ?: ""
+            val incidencia = incidenciaService.reportarIncidencia(reserva.numeroHabitacion, descripcion)
+            println("Incidencia reportada correctamente. ID: ${incidencia.id}")
+        }
+
+        if (!reserva.pagada) {
+            print("La reserva no esta pagada. Desea pagar ahora? (s/n): ")
+            if (readlnOrNull()?.trim()?.lowercase() == "s") {
+                reservaService.marcarComoPagada(reserva.id)
+                println("Reserva pagada correctamente")
+            }
+        }
+
+        reservaService.finalizarReserva(reserva.id)
+        val nombreCliente = try {
+            clienteService.buscarCliente(reserva.idCliente).nombre
+        } catch (e: Exception) { reserva.idCliente }
+        println("Checkout completado correctamente. ¡Hasta pronto, $nombreCliente!")
+    } catch (e: EntidadNoEncontradaException) {
+        println(e.message)
+    } catch (e: Exception) {
+        println("Error: ${e.message}")
+    }
 }

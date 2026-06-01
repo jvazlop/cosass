@@ -9,11 +9,13 @@ import org.iesra.model.Reserva
 import java.io.File
 import java.time.LocalDate
 
+/** Datos combinados de clientes y reservas para importacion desde JSON. */
 data class DatosImportacion(
     val clientes: List<Cliente>,
     val reservas: List<ReservaJson>
 )
 
+/** Formato simplificado de reserva para el JSON de importacion. */
 data class ReservaJson(
     val idCliente: String,
     val numeroHabitacion: Int,
@@ -21,6 +23,7 @@ data class ReservaJson(
     val fechaSalida: String
 )
 
+/** Gestion de importacion/exportacion de datos a ficheros JSON y TXT. */
 class FicheroRepository {
 
     private val gson = Gson()

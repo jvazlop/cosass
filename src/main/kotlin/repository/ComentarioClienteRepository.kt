@@ -11,6 +11,7 @@ import java.time.format.DateTimeFormatter
 
 private const val COLECCION_COMENTARIOS = "comentarios_clientes"
 
+/** Repositorio para la entidad ComentarioCliente sobre MongoDB (coleccion comentarios_clientes). */
 class ComentarioClienteRepository {
 
     private val formatoFecha = DateTimeFormatter.ISO_LOCAL_DATE_TIME

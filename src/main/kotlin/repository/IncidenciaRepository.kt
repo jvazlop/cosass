@@ -9,6 +9,7 @@ import org.iesra.util.ConexionMongo
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 
+/** Repositorio para la entidad Incidencia sobre MongoDB (coleccion incidencias). */
 class IncidenciaRepository : Repositorio<Incidencia, String> {
 
     private val formatoFecha = DateTimeFormatter.ISO_LOCAL_DATE_TIME

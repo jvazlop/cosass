@@ -2,6 +2,7 @@ package org.iesra.model
 
 import java.time.LocalDate
 
+/** Reserva de una habitacion por un cliente en un periodo. Se almacena en H2 (tabla reservas). */
 data class Reserva(
     val id: Int = 0,
     val idCliente: String,
@@ -17,5 +18,6 @@ data class Reserva(
         const val ESTADO_PENDIENTE = "pendiente"
         const val ESTADO_CONFIRMADA = "confirmada"
         const val ESTADO_CANCELADA = "cancelada"
+        const val ESTADO_FINALIZADA = "finalizada"
     }
 }

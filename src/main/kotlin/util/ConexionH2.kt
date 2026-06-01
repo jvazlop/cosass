@@ -5,6 +5,7 @@ import java.sql.Connection
 import java.sql.DriverManager
 import java.sql.Statement
 
+/** Gestiona la conexion con la base de datos H2 embebida. Patron Singleton. */
 object ConexionH2 {
 
     private const val URL = "jdbc:h2:./data/hotelmaligno;DB_CLOSE_DELAY=-1"
@@ -13,6 +14,7 @@ object ConexionH2 {
 
     private var conexion: Connection? = null
 
+    /** Devuelve la conexion activa, creandola si es necesario. */
     fun obtenerConexion(): Connection {
         if (conexion == null || conexion!!.isClosed) {
             try {
@@ -25,6 +27,7 @@ object ConexionH2 {
         return conexion!!
     }
 
+    /** Cierra la conexion con H2 si esta abierta. */
     fun cerrarConexion() {
         try {
             conexion?.close()
@@ -34,6 +37,7 @@ object ConexionH2 {
         }
     }
 
+    /** Crea las tablas clientes, habitaciones y reservas si no existen. */
     fun inicializarTablas() {
         val conexion = obtenerConexion()
         try {

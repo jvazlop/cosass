@@ -8,6 +8,7 @@ import java.sql.PreparedStatement
 import java.sql.ResultSet
 import java.time.LocalDate
 
+/** DAO para la entidad Reserva sobre H2 (tabla reservas). */
 class ReservaDao : Repositorio<Reserva, Int> {
 
     override fun guardar(entidad: Reserva): Reserva {
